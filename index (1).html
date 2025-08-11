@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City LAW Bot Control Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        
+        .server-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .command-card {
+            transition: all 0.2s ease;
+        }
+        
+        .command-card:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Dark mode styles */
+        .dark .bg-gray-100 {
+            background-color: #1a202c;
+        }
+        
+        .dark .bg-white {
+            background-color: #2d3748;
+        }
+        
+        .dark .text-gray-800 {
+            color: #e2e8f0;
+        }
+        
+        .dark .text-gray-600 {
+            color: #a0aec0;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #4a5568;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="images/bot-logo.png" alt="City LAW Bot Logo" class="rounded-full">
+                <span class="font-bold text-xl">City LAW</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#login" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition">تسجيل الدخول</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl font-bold mb-4">لوحة تحكم بوت City LAW</h1>
+                <p class="text-lg text-gray-600 mb-6">
+                    بوت متعدد الوظائف لادارة سيرفرات الديسكورد بكل احترافية. يوفر لك البوت العديد من الميزات مثل الادارة المتقدمة، الحماية التلقائية، نظام الترحيب والمغادرة، والعديد من الميزات الاخرى.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://discord.com/oauth2/authorize?client_id=1401643031186112693&permissions=8&integration_type=0&scope=bot" class="px-6 py-3 bg-green-500 text-white rounded-md hover:bg-green-600 transition">إضافة البوت</a>
+                    <a href="#dashboard" class="px-6 py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition">لوحة التحكم</a>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="images/bot-preview.png" alt="City LAW Bot Preview" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">مميزات البوت</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-blue-500 text-3xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الحماية التلقائية</h3>
+                    <p class="text-gray-600">
+                        نظام حماية متكامل ضد السبام، الازعاج، الكلمات المسيئة والروابط الضارة مع امكانية التحكم الكامل في الاعدادات.
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-blue-500 text-3xl mb-4">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الاوامر المتقدمة</h3>
+                    <p class="text-gray-600">
+                        مجموعة كبيرة من الاوامر للادارة والترفيه مع امكانية تخصيصها لكل سيرفر حسب احتياجاته.
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-blue-500 text-3xl mb-4">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">لوحة تحكم سهلة</h3>
+                    <p class="text-gray-600">
+                        لوحة تحكم بديهية وسهلة الاستخدام تمكنك من ادارة البوت في جميع سيرفراتك من مكان واحد.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">تسجيل الدخول عبر ديسكورد</h3>
+                <button id="close-login" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="mb-6 text-gray-600">
+                سوف يتم تحويلك إلى موقع ديسكورد لتسجيل الدخول وربط حسابك مع لوحة التحكم.
+            </p>
+            <a href="http://127.0.0.1:5000/callback" class="block w-full px-4 py-3 bg-blue-500 text-white text-center rounded-md hover:bg-blue-600 transition">
+                <i class="fab fa-discord mr-2"></i> المتابعة إلى ديسكورد
+            </a>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" class="hidden">
+        <div class="flex h-screen">
+            <!-- Sidebar -->
+            <div class="sidebar bg-white w-64 shadow-md overflow-y-auto">
+                <div class="p-4 border-b border-gray-200">
+                    <div class="flex items-center space-x-2">
+                        <img src="images/user-avatar.png" alt="User Avatar" class="rounded-full">
+                        <div>
+                            <div class="font-medium">اسم المستخدم</div>
+                            <div class="text-xs text-gray-500">#1234</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">نظرة عامة</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="block px-3 py-2 rounded-md bg-blue-50 text-blue-600">نظرة عامة</a></li>
+                        <li><a href="#" class="block px-3 py-2 rounded-md hover:bg-gray-100">خلفيات</a></li>
+                        <li><a href="#" class="block px-3 py-2 rounded-md hover:bg-gray-100">برو بوت</a></li>
+                    </ul>
+                    
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2">السيرفرات</h3>
+                    <div id="servers-list" class="space-y-2">
+                        <!-- Servers will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="flex-1 overflow-y-auto bg-gray-50">
+                <!-- Server Dashboard -->
+                <div id="server-dashboard" class="hidden">
+                    <div class="border-b border-gray-200 bg-white">
+                        <div class="container mx-auto px-4">
+                            <div class="flex items-center justify-between py-4">
+                                <div class="flex items-center space-x-2">
+                                    <img id="server-icon" src="images/server-icon.png" alt="Server Icon" class="rounded-full">
+                                    <h2 id="server-name" class="text-xl font-bold">اسم السيرفر</h2>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition">
+                                        حفظ التغييرات
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Tabs -->
+                            <div class="flex border-b border-gray-200">
+                                <button data-tab="overview" class="tab-button px-4 py-3 font-medium text-sm border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">نظرة عامة</button>
+                                <button data-tab="general" class="tab-button px-4 py-3 font-medium text-sm border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">عام</button>
+                                <button data-tab="features" class="tab-button px-4 py-3 font-medium text-sm border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">قائمة الخصائص</button>
+                                <button data-tab="commands" class="tab-button px-4 py-3 font-medium text-sm border-b-2 border-transparent hover:text-blue-500 hover:border-blue-500">الاوامر</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Contents -->
+                    <div class="container mx-auto px-4 py-6">
+                        <!-- Overview Tab -->
+                        <div id="overview-tab" class="tab-content active">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-2">معلومات السيرفر</h3>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">الأعضاء:</span>
+                                            <span class="font-medium" id="server-members">0</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">تاريخ الإنشاء:</span>
+                                            <span class="font-medium" id="server-created">غير معروف</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">المالك:</span>
+                                            <span class="font-medium" id="server-owner">غير معروف</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-2">إحصائيات البوت</h3>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">الأوامر المستخدمة:</span>
+                                            <span class="font-medium">1,234</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">التحذيرات:</span>
+                                            <span class="font-medium">56</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">الترحيبات:</span>
+                                            <span class="font-medium">789</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-2">إعدادات سريعة</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-gray-600">لغة البوت:</span>
+                                            <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+                                                <option value="ar">العربية</option>
+                                                <option value="en">English</option>
+                                            </select>
+                                        </div>
+                                        <button class="w-full px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition text-sm">
+                                            حفظ الإعدادات
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                                <h3 class="text-lg font-bold mb-4">نشاط السيرفر</h3>
+                                <div class="h-64 bg-gray-100 rounded-md flex items-center justify-center text-gray-400">
+                                    رسم بياني للنشاط سيظهر هنا
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- General Tab -->
+                        <div id="general-tab" class="tab-content">
+                            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                                <h3 class="text-lg font-bold mb-4">نظرة عامة على السيرفر</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">اسم السيرفر</label>
+                                        <input type="text" class="w-full border border-gray-300 rounded-md px-3 py-2" value="اسم السيرفر">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">وصف السيرفر</label>
+                                        <textarea class="w-full border border-gray-300 rounded-md px-3 py-2 h-24"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                                <h3 class="text-lg font-bold mb-4">إعدادات السيرفر</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">لغة البوت</label>
+                                        <select class="w-full border border-gray-300 rounded-md px-3 py-2">
+                                            <option value="ar">العربية</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">بريد السيرفر</label>
+                                        <input type="email" class="w-full border border-gray-300 rounded-md px-3 py-2" placeholder="email@example.com">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <h3 class="text-lg font-bold mb-4">رسائل الايمبد</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">الروم</label>
+                                        <select class="w-full border border-gray-300 rounded-md px-3 py-2">
+                                            <option value="">اختر روم</option>
+                                            <option value="general">عام</option>
+                                            <option value="welcome">ترحيب</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">محتوى الرسالة</label>
+                                        <textarea class="w-full border border-gray-300 rounded-md px-3 py-2 h-32" placeholder="اكتب محتوى رسالة الايمبد هنا..."></textarea>
+                                    </div>
+                                    <button class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition">
+                                        إرسال الايمبد
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Features Tab -->
+                        <div id="features-tab" class="tab-content">
+                            <div class="space-y-6">
+                                <!-- General Commands -->
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-4">الاوامر العامه</h3>
+                                    <div class="space-y-4">
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">!user</div>
+                                                    <div class="text-sm text-gray-600">عرض معلومات العضو</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">!server</div>
+                                                    <div class="text-sm text-gray-600">عرض معلومات السيرفر</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition">
+                                            إضافة أمر جديد
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Moderation Commands -->
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-4">اوامر اشراف</h3>
+                                    <div class="space-y-4">
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">!ban</div>
+                                                    <div class="text-sm text-gray-600">حظر عضو من السيرفر</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">!kick</div>
+                                                    <div class="text-sm text-gray-600">طرد عضو من السيرفر</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition">
+                                            إضافة أمر جديد
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Auto Moderation -->
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-4">الرقابة التلقائية</h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="font-medium">الكلمات المسيئة</div>
+                                                <div class="text-sm text-gray-600">حذف الرسائل التي تحتوي على كلمات مسيئة</div>
+                                            </div>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer" checked>
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="font-medium">السبام</div>
+                                                <div class="text-sm text-gray-600">حذف الرسائل التي تحتوي على سبام</div>
+                                            </div>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer" checked>
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="font-medium">الحروف الكبيرة</div>
+                                                <div class="text-sm text-gray-600">حذف الرسائل التي تحتوي على الكثير من الحروف الكبيرة</div>
+                                            </div>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer">
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                        
+                                        <button class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition">
+                                            حفظ الإعدادات
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Welcome/Goodbye -->
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-4">الترحيب و المغادره</h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <div>
+                                                <div class="font-medium">نظام الترحيب</div>
+                                                <div class="text-sm text-gray-600">إرسال رسالة ترحيب عند دخول عضو جديد</div>
+                                            </div>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer" checked>
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                                            </label>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">روم الترحيب</label>
+                                            <select class="w-full border border-gray-300 rounded-md px-3 py-2">
+                                                <option value="">اختر روم</option>
+                                                <option value="welcome">ترحيب</option>
+                                                <option value="general">عام</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">رسالة الترحيب</label>
+                                            <textarea class="w-full border border-gray-300 rounded-md px-3 py-2 h-24" placeholder="مرحباً {user} في {server}!">مرحباً {user} في {server}!</textarea>
+                                        </div>
+                                        
+                                        <button class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition">
+                                            حفظ الإعدادات
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Auto Responses -->
+                                <div class="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-bold mb-4">الرد التلقائي</h3>
+                                    <div class="space-y-4">
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">السلام عليكم</div>
+                                                    <div class="text-sm text-gray-600">وعليكم السلام ورحمة الله وبركاته</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="command-card p-4 border border-gray-200 rounded-md">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <div class="font-medium">صباح الخير</div>
+                                                    <div class="text-sm text-gray-600">صباح النور</div>
+                                                </div>
+                                                <button class="text-blue-500 hover:text-blue-700">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition">
+                                            إضافة رد جديد
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Commands Tab -->
+                        <div id="commands-tab" class="tab-content">
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h3 class="text-lg font-bold">كل أوامر البوت</h3>
+                                    <div class="relative">
+                                        <input type="text" placeholder="ابحث عن أمر..." class="border border-gray-300 rounded-md px-4 py-2 pr-10">
+                                        <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الأمر</th>
+                                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
+                                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الاستخدام</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap font-medium">!user</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">عرض معلومات العضو</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">!user [@عضو]</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap font-medium">!server</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">عرض معلومات السيرفر</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">!server</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap font-medium">!ban</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">حظر عضو من السيرفر</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">!ban [@عضو] [السبب]</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap font-medium">!kick</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">طرد عضو من السيرفر</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">!kick [@عضو] [السبب]</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap font-medium">!mute</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">كتم عضو</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">!mute [@عضو] [الوقت] [السبب]</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="flex justify-between items-center mt-6">
+                                    <div class="text-sm text-gray-500">عرض 1 إلى 5 من 20 أمر</div>
+                                    <div class="flex space-x-2">
+                                        <button class="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700">السابق</button>
+                                        <button class="px-3 py-1 border border-gray-300 rounded-md bg-blue-500 text-white">1</button>
+                                        <button class="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700">2</button>
+                                        <button class="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700">3</button>
+                                        <button class="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700">التالي</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Empty Dashboard -->
+                <div id="empty-dashboard" class="flex items-center justify-center h-full">
+                    <div class="text-center p-8 max-w-md">
+                        <i class="fas fa-robot text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">مرحباً في لوحة تحكم City LAW</h3>
+                        <p class="text-gray-600 mb-6">اختر سيرفر من القائمة الجانبية لبدء الإدارة، أو قم بإضافة البوت إلى سيرفر جديد.</p>
+                        <a href="https://discord.com/oauth2/authorize?client_id=1401643031186112693&permissions=8&integration_type=0&scope=bot" class="px-6 py-3 bg-green-500 text-white rounded-md hover:bg-green-600 transition inline-block">إضافة البوت</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle theme
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            if (document.body.classList.contains('dark')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+        
+        // Login modal
+        const loginModal = document.getElementById('login-modal');
+        const closeLogin = document.getElementById('close-login');
+        
+        document.querySelector('a[href="#login"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.classList.remove('hidden');
+        });
+        
+        closeLogin.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+        
+        // Dashboard navigation
+        document.querySelector('a[href="#dashboard"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('dashboard').classList.remove('hidden');
+            
+            // Simulate loading servers
+            setTimeout(() => {
+                const serversList = document.getElementById('servers-list');
+                serversList.innerHTML = '';
+                
+                const servers = [
+                    { id: '1', name: 'سيرفر المدينة', icon: 'https://via.placeholder.com/40', hasAccess: true },
+                    { id: '2', name: 'سيرفر الأصدقاء', icon: 'https://via.placeholder.com/40', hasAccess: true },
+                    { id: '3', name: 'سيرفر خاص', icon: 'https://via.placeholder.com/40', hasAccess: false }
+                ];
+                
+                servers.forEach(server => {
+                    if (server.hasAccess) {
+                        const serverElement = document.createElement('div');
+                        serverElement.className = 'server-card p-3 rounded-md hover:bg-gray-100 cursor-pointer transition';
+                        serverElement.innerHTML = `
+                            <div class="flex items-center space-x-2">
+                                <img src="${server.icon}" alt="${server.name}" class="rounded-full w-8 h-8">
+                                <span>${server.name}</span>
+                            </div>
+                        `;
+                        serverElement.addEventListener('click', () => {
+                            document.getElementById('server-dashboard').classList.remove('hidden');
+                            document.getElementById('empty-dashboard').classList.add('hidden');
+                            document.getElementById('server-name').textContent = server.name;
+                            document.getElementById('server-icon').src = server.icon;
+                            
+                            // Simulate server stats
+                            document.getElementById('server-members').textContent = Math.floor(Math.random() * 500) + 50;
+                            document.getElementById('server-created').textContent = new Date().toLocaleDateString();
+                            document.getElementById('server-owner').textContent = 'المالك';
+                        });
+                        serversList.appendChild(serverElement);
+                    } else {
+                        const serverElement = document.createElement('div');
+                        serverElement.className = 'p-3 rounded-md bg-gray-100 text-gray-500';
+                        serverElement.innerHTML = `
+                            <div class="flex items-center space-x-2">
+                                <img src="${server.icon}" alt="${server.name}" class="rounded-full w-8 h-8 opacity-50">
+                                <span>${server.name}</span>
+                                <span class="text-xs">(لا يوجد صلاحيات)</span>
+                            </div>
+                        `;
+                        serversList.appendChild(serverElement);
+                    }
+                });
+            }, 500);
+        });
+        
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and buttons
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('border-blue-500', 'text-blue-500');
+                    btn.classList.add('border-transparent');
+                });
+                
+                // Add active class to current tab and button
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                button.classList.add('border-blue-500', 'text-blue-500');
+                button.classList.remove('border-transparent');
+            });
+        });
+        
+        // Simulate loading dashboard if directly accessing #dashboard
+        if (window.location.hash === '#dashboard') {
+            document.querySelector('a[href="#dashboard"]').click();
+        }
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=Nawaf0191n/city-law-nnx" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
+</html>
